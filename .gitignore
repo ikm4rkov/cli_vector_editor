@@ -1,0 +1,11 @@
+*
+!.gitignore
+!README.md
+!main.py
+!cli.py
+!scene
+!scene/*
+!shapes
+!shapes/*
+!tests
+!tests/*
