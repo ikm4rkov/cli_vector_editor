@@ -14,4 +14,19 @@ class Square(Shape):
             raise ValueError("Side must be positive")
 
     def info(self) -> str:
-        return f"Square(({self.x},{self.y}), side={self.side})"
+        return f"Square(center=({self.x},{self.y}), side={self.side})"
+
+    def to_dict(self) -> dict:
+        return {
+            "type": "square",
+            "params": {
+                "x": self.x,
+                "y": self.y,
+                "side": self.side
+            }
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict):
+        p = data["params"]
+        return cls(p["x"], p["y"], p["side"])

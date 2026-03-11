@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from .shape import Shape
 
 
-@dataclass # здесь и далее упростим создание базовых "магических" методов с помощью dataclass
+@dataclass
 class Circle(Shape):
 
     x: float
@@ -15,3 +15,18 @@ class Circle(Shape):
 
     def info(self) -> str:
         return f"Circle(center=({self.x},{self.y}), r={self.r})"
+
+    def to_dict(self) -> dict:
+        return {
+            "type": "circle",
+            "params": {
+                "x": self.x,
+                "y": self.y,
+                "r": self.r
+            }
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict):
+        p = data["params"]
+        return cls(p["x"], p["y"], p["r"])
